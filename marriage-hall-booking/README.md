@@ -166,16 +166,6 @@ marriage-hall-booking/
             └── js/app.js
 ```
 
-## 10. Screenshots
-
-*Screenshots of the deployed application will be added here.*
-
-- Home page
-- Add booking form
-- Booking list
-- Edit booking
-- Booking reports
-- Successful booking operation
 
 ## 10. Screenshots
 
