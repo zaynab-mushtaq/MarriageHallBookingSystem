@@ -1,0 +1,3 @@
+-- H2 database schema is generated/updated automatically by Spring Data JPA
+-- from src/main/java/com/aiet/marriagehall/entity/MarriageHallBooking.java.
+-- No manual database creation or SQL execution is required.

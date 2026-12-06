@@ -1,0 +1,13 @@
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.DS_Store
+.env
+
+# H2 file database (contains application booking data)
+data/
+*.mv.db
+*.trace.db
