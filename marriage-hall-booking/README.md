@@ -189,7 +189,7 @@ marriage-hall-booking/
 ![Booking List](screenshots/BookingReports.png)
 
 ### Edit Booking
-![Edit Booking](screenshots/editBooking.png)
+![Edit Booking](screenshots/EditBooking.png)
 
 ### Booking Reports
 ![Booking Reports](screenshots/SavedRecords.png)
