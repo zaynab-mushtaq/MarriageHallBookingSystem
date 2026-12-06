@@ -193,3 +193,12 @@ marriage-hall-booking/
 
 ### Booking Reports
 ![Booking Reports](screenshots/SavedRecords.png)
+
+## Author
+
+**Zaynab Mushtaq**
+
+Computer Science and Engineering  
+Alva's Institute of Engineering and Technology
+
+**GitHub:** [zaynab-mushtaq](https://github.com/zaynab-mushtaq)
