@@ -176,3 +176,20 @@ marriage-hall-booking/
 - Edit booking
 - Booking reports
 - Successful booking operation
+
+## 10. Screenshots
+
+### Home Page
+![Home Page](screenshots/HomePage.png)
+
+### Booking Form
+![Booking Form](screenshots/BookingForm.png)
+
+### Booking List
+![Booking List](screenshots/BookingReports.png)
+
+### Edit Booking
+![Edit Booking](screenshots/editBooking.png)
+
+### Booking Reports
+![Booking Reports](screenshots/SavedRecords.png)
