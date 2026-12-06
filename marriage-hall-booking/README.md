@@ -2,6 +2,12 @@
 
 A full-stack mini-project developed according to **Project 7: Marriage Hall Booking Management System** in the supplied mini-project specifications.
 
+## Project Overview
+
+The Marriage Hall Booking Management System is a web-based application developed to simplify and manage marriage hall booking operations. It allows users to add, view, update, delete, search and filter booking records through a user-friendly interface.
+
+The application uses Spring Boot for backend processing, an embedded H2 database for storing booking records, and HTML, CSS, Bootstrap and JavaScript for the frontend.
+
 ## Live Website
 
 **Live Application:** [Marriage Hall Booking Management System](https://marriagehallbookingsystem-production-d5ef96c7.up.railway.app/)
@@ -31,6 +37,43 @@ The application is deployed using Railway with persistent storage for booking re
 - Booking reports for event date range, minimum capacity and booking status.
 - Responsive Bootstrap interface with status labels and delete confirmation.
 - Layered backend architecture: REST Controller → Service → Spring Data JPA Repository → H2 Database.
+
+## Booking Information Managed
+
+The application maintains the following booking details:
+
+- **Booking ID:** Unique identification number for each booking.
+- **Customer Name:** Name of the person making the booking.
+- **Hall Name:** Selected marriage hall.
+- **Event Date:** Scheduled date of the event.
+- **Hall Capacity:** Maximum number of people the hall can accommodate.
+- **Rent Amount:** Amount charged for the hall.
+- **Booking Status:** Current status of the booking.
+
+## Validation Rules
+
+The application applies validation to maintain correct booking information:
+
+- All required fields must be filled.
+- Customer name is validated using frontend JavaScript and backend validation.
+- Event date must be in the future.
+- Hall capacity must be greater than 50.
+- Rent amount must be greater than 0.
+- Booking status is required.
+- The same hall cannot be booked for the same date.
+- Cancelled bookings do not reserve the hall.
+
+## Application Architecture
+
+The application follows a layered architecture to separate responsibilities and make the project easier to maintain.
+
+1. **Controller Layer:** Handles incoming HTTP requests and returns responses through REST API endpoints.
+2. **Service Layer:** Contains the main business logic and booking validation.
+3. **Repository Layer:** Uses Spring Data JPA to perform database operations.
+4. **Entity Layer:** Defines the booking entity and its database mapping.
+5. **DTO Layer:** Helps transfer booking data between different application layers.
+6. **Exception Layer:** Handles application errors and exceptions.
+7. **Frontend Layer:** Provides the user interface using HTML, CSS, Bootstrap and JavaScript.
 
 ## 1. Requirements
 
@@ -98,9 +141,10 @@ Use the frontend or Postman to test the REST API.
 For sample JSON requests and additional API details, refer to [`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md).
 
 Example booking details:
+
 - Event date: A future date
 - Hall capacity: 500
-- Rent: 75000.00
+- Rent: 50000.00
 
 ## 6. Cloud Deployment and Persistent Data
 
@@ -166,23 +210,37 @@ marriage-hall-booking/
             └── js/app.js
 ```
 
-
 ## 10. Screenshots
 
 ### Home Page
+
 ![Home Page](screenshots/HomePage.png)
 
 ### Booking Form
+
 ![Booking Form](screenshots/BookingForm.png)
 
 ### Booking List
+
 ![Booking List](screenshots/BookingReports.png)
 
 ### Edit Booking
+
 ![Edit Booking](screenshots/EditBooking.png)
 
 ### Booking Reports
+
 ![Booking Reports](screenshots/SavedRecords.png)
+
+## Future Enhancements
+
+The following features can be considered for future development:
+
+- User authentication and role-based access.
+- Online payment integration.
+- Email notifications for booking confirmations.
+- Advanced booking analytics and reporting.
+- Calendar-based booking availability.
 
 ## Author
 
