@@ -2,7 +2,14 @@
 
 A full-stack mini-project developed according to **Project 7: Marriage Hall Booking Management System** in the supplied mini-project specifications.
 
-## Technology used
+## Live Website
+
+**Live Application:** [Marriage Hall Booking Management System](https://marriagehallbookingsystem-production-d5ef96c7.up.railway.app/)
+
+The application is deployed using Railway with persistent storage for booking records.
+
+## Technology Used
+
 - Java 17
 - Spring Boot 3.3.5
 - Spring Web (REST API)
@@ -10,116 +17,162 @@ A full-stack mini-project developed according to **Project 7: Marriage Hall Book
 - Embedded H2 file database
 - HTML5, Bootstrap 5, CSS3 and Vanilla JavaScript (`fetch()`)
 - Maven
+- Railway (Cloud Deployment)
 
 ## Features
+
 - Add, view, edit and delete marriage hall bookings.
 - Select the hall name from a dropdown list.
-- Customer name validation is handled by JavaScript `addEventListener()` and validated again by Spring.
+- Customer name validation using JavaScript `addEventListener()` and Spring validation.
 - Search bookings by event date range, minimum hall capacity and booking status.
 - Validate required fields, future event date, capacity greater than 50 and rent greater than zero.
-- Prevent double booking of the same hall on the same date. Cancelled bookings do not reserve a hall.
-- Administrator login page protecting the booking interface and REST API.
+- Prevent double booking of the same hall on the same date.
+- Cancelled bookings do not reserve a hall.
 - Booking reports for event date range, minimum capacity and booking status.
 - Responsive Bootstrap interface with status labels and delete confirmation.
-- Layered backend: REST Controller → Service → Spring Data JPA Repository → H2 database.
-
-## Administrator login
-The local demonstration login is:
-- Username: `admin`
-- Password: `admin123`
-
-For deployment, set `APP_ADMIN_USERNAME` and `APP_ADMIN_PASSWORD` to your own strong credentials. Do not keep the demonstration password on a public deployment. The REST API is protected with Spring Security HTTP Basic authentication. The browser keeps the encoded credentials in `sessionStorage` for the current browser session.
-
-The report filters are available after login: date range, minimum hall capacity and booking status.
+- Layered backend architecture: REST Controller → Service → Spring Data JPA Repository → H2 Database.
 
 ## 1. Requirements
-Install JDK 17 (or later compatible JDK) and Eclipse IDE with Maven support. MySQL installation is **not required**. Internet is required the first time Maven downloads dependencies and when the page loads Bootstrap from its CDN.
 
-## 2. Database behaviour
+Install JDK 17 (or later compatible JDK) and Eclipse IDE with Maven support.
+
+MySQL installation is **not required**, because the project uses an embedded H2 database.
+
+Internet is required the first time Maven downloads dependencies and when the page loads Bootstrap from its CDN.
+
+## 2. Database Behaviour
+
 This project uses **H2 in file mode** with Spring Data JPA.
 
 - H2 runs inside the Spring Boot application; no separate database server is required.
 - The database file is created automatically when the application starts.
 - Hibernate/JPA creates or updates the `MarriageHallBookings` table from the `MarriageHallBooking` entity because `spring.jpa.hibernate.ddl-auto=update` is configured.
-- By default, the database file is stored at `./data/marriagehall.mv.db` relative to the application's working directory.
+- By default, the local database file is stored at `./data/marriagehall.mv.db` relative to the application's working directory.
 - Records remain after a normal application restart because this is file-based H2, not in-memory H2.
 - Do not delete the `data` folder or the `.mv.db` file if you want to keep local booking records.
 
-The `DB_FILE_PATH` environment variable can override the database file location. Set it to a writable persistent storage path in the cloud.
+The `DB_FILE_PATH` environment variable can override the database file location.
 
 ## 3. Import into Eclipse
-1. Extract the ZIP file.
+
+1. Extract the project ZIP file.
 2. Open Eclipse and choose **File → Import → Maven → Existing Maven Projects**.
 3. Browse to the extracted `marriage-hall-booking` folder.
 4. Select the project and click **Finish**.
 5. Wait for Maven dependencies to finish downloading.
 6. Open `MarriageHallBookingApplication.java` and choose **Run As → Java Application** (or Spring Boot App if Spring Tools is installed).
 
-The application starts at `http://localhost:8080`.
+The application starts at:
 
-## 4. Open the frontend
-Visit `http://localhost:8080/` in a browser. Spring Boot serves `index.html` from `src/main/resources/static/`.
+`http://localhost:8080`
 
-## 5. Test the REST API
-Use the frontend or Postman. Endpoint details and a sample JSON payload are in [`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md).
+## 4. Open the Frontend
 
-Example booking date must be a future date. Example capacity: 500. Example rent: 75000.00.
+For local execution, visit:
 
-## 6. Cloud deployment and persistent data
-The application is configured to use the cloud platform's `PORT` environment variable for its HTTP port.
+`http://localhost:8080/`
 
-**Important:** A file-based H2 database only persists across deployments/restarts if its database file is stored on persistent disk storage provided by the hosting platform. The default `./data` directory may be temporary on some cloud hosts.
+Spring Boot serves `index.html` from `src/main/resources/static/`.
 
-For a host that provides a persistent disk:
-1. Attach a persistent disk to the service (for example, mounted at `/var/data`).
-2. Add an environment variable:
-   - `DB_FILE_PATH=/var/data/marriagehall`
-3. Deploy the application. H2 will create/use `/var/data/marriagehall.mv.db`.
+For the deployed application, visit:
 
-The mounted directory must be writable by the application. Do not use an ephemeral filesystem path if booking data must survive redeployments. Keep database files out of GitHub; `.gitignore` excludes them.
+[https://marriagehallbookingsystem-production-d5ef96c7.up.railway.app/](https://marriagehallbookingsystem-production-d5ef96c7.up.railway.app/)
 
-## 7. GitHub submission
-From the project folder, run:
+## 5. REST API Endpoints
 
-```bash
-git init
-git add .
-git commit -m "Add marriage hall booking management system"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/marriage-hall-booking.git
-git push -u origin main
-```
+The application provides the following REST API endpoints:
 
-Create the repository on GitHub first and replace the URL with your own repository URL. Never commit database files or secrets.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/hall-bookings` | Retrieve all bookings |
+| POST | `/api/v1/hall-bookings` | Add a new booking |
+| GET | `/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
+| PUT | `/api/v1/hall-bookings/{id}` | Update an existing booking |
+| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
+| GET | `/api/v1/hall-bookings/reports/dates?start=...&end=...` | Generate report by event date range |
+| GET | `/api/v1/hall-bookings/reports/capacity?minCapacity=...` | Generate report by minimum capacity |
+| GET | `/api/v1/hall-bookings/reports/status?status=...` | Generate report by booking status |
 
-## 8. Demonstration checklist
+Use the frontend or Postman to test the REST API.
+
+For sample JSON requests and additional API details, refer to [`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md).
+
+Example booking details:
+- Event date: A future date
+- Hall capacity: 500
+- Rent: 75000.00
+
+## 6. Cloud Deployment and Persistent Data
+
+The application is deployed on **Railway**.
+
+**Live URL:** [Marriage Hall Booking Management System](https://marriagehallbookingsystem-production-d5ef96c7.up.railway.app/)
+
+The project uses an H2 file database. A persistent volume is configured in Railway to protect booking records from being lost during application restarts or redeployments.
+
+### Railway Database Configuration
+
+- Volume mount path: `/var/data`
+- Environment variable: `DB_FILE_PATH`
+- Database path: `/var/data/marriagehall`
+- Database file: `/var/data/marriagehall.mv.db`
+
+The mounted directory must be writable by the application.
+
+**Important:** The database files are stored on Railway's persistent volume and should not be uploaded to GitHub. The `.gitignore` file excludes database files and other unnecessary generated files.
+
+## 7. GitHub Repository
+
+**GitHub Repository:** [MarriageHallBookingSystem](https://github.com/zaynab-mushtaq/MarriageHallBookingSystem)
+
+The source code is maintained in GitHub and connected to Railway for deployment.
+
+Never commit database files, passwords or other confidential information.
+
+## 8. Demonstration Checklist
+
 - Show the home page and booking form.
 - Add a booking with a future date, capacity above 50 and positive rent.
-- Show the saved record in the table.
+- Show the saved record in the booking table.
 - Edit a booking and delete a booking.
 - Demonstrate date-range, minimum-capacity and status reports.
-- Try a customer name containing numbers, spaces or symbols, an invalid past date, capacity of 50 or less, zero rent, and a duplicate hall/date booking to show validation.
-- Restart the application and confirm that file-based H2 records remain.
-- Explain the Controller, Service, Repository, Entity, DTO, JPA and H2 database during viva.
+- Try invalid customer names, a past date, capacity of 50 or less, zero rent and duplicate hall/date bookings to demonstrate validation.
+- Restart the deployed application and confirm that booking records remain saved.
+- Explain Controller, Service, Repository, Entity, DTO, JPA and H2 database during the viva.
 
-## Project structure
+## 9. Project Structure
 
 ```text
 marriage-hall-booking/
 ├── pom.xml
 ├── README.md
 ├── database/schema.sql
-├── docs/API_ENDPOINTS.md
+├── docs/
+│   └── API_ENDPOINTS.md
 └── src/main/
     ├── java/com/aiet/marriagehall/
     │   ├── MarriageHallBookingApplication.java
-    │   ├── controller/MarriageHallController.java
-    │   ├── dto/HallBookingDTO.java
-    │   ├── entity/MarriageHallBooking.java
-    │   ├── exception/...
-    │   ├── repository/MarriageHallRepository.java
-    │   └── service/MarriageHallService.java, MarriageHallServiceImpl.java
+    │   ├── controller/
+    │   ├── dto/
+    │   ├── entity/
+    │   ├── exception/
+    │   ├── repository/
+    │   └── service/
     └── resources/
         ├── application.properties
-        └── static/index.html, css/style.css, js/app.js
+        └── static/
+            ├── index.html
+            ├── css/style.css
+            └── js/app.js
 ```
+
+## 10. Screenshots
+
+*Screenshots of the deployed application will be added here.*
+
+- Home page
+- Add booking form
+- Booking list
+- Edit booking
+- Booking reports
+- Successful booking operation
